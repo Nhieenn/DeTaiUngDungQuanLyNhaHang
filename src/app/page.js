@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Search, Bell, User, Settings, Plus, LayoutDashboard } from 'lucide-react';
 import TableCard from '@/components/TableCard';
