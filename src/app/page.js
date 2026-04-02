@@ -1,8 +1,9 @@
-'use client';
-
-import React from 'react';
-import { Search, Bell, User, Settings, Plus } from 'lucide-react';
+import React, { useState } from 'react';
+import { Search, Bell, User, Settings, Plus, LayoutDashboard } from 'lucide-react';
 import TableCard from '@/components/TableCard';
+import OrderMenu from '@/components/OrderMenu';
+import AIAssistant from '@/components/AIAssistant';
+import { AnimatePresence } from 'framer-motion';
 
 const tables = [
   { id: '04', status: 'occupied', amount: '64.50', guests: 3, time: '45M' },
@@ -16,8 +17,21 @@ const tables = [
 ];
 
 export default function Home() {
+  const [selectedTable, setSelectedTable] = useState(null);
+
   return (
     <div>
+      <AnimatePresence>
+        {selectedTable && (
+          <OrderMenu 
+            tableId={selectedTable} 
+            onClose={() => setSelectedTable(null)} 
+          />
+        )}
+      </AnimatePresence>
+
+      <AIAssistant dashboardData={tables} />
+
       {/* Header */}
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
         <div style={{ position: 'relative', width: '300px' }}>
@@ -69,7 +83,9 @@ export default function Home() {
           marginBottom: '40px'
         }}>
           {tables.map(table => (
-            <TableCard key={table.id} {...table} />
+            <div key={table.id} onClick={() => setSelectedTable(table.id)}>
+              <TableCard {...table} />
+            </div>
           ))}
         </div>
       </section>
